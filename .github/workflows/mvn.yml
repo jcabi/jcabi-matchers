@@ -35,5 +35,5 @@ jobs:
       # Allow Maven Central rate limits to clear before giving up a download.
       - run: >-
           mvn --errors --batch-mode clean install -Pqulice
-          -Daether.transport.http.retryHandler.count=5
-          -Daether.transport.http.retryHandler.interval=10000
+          '-Daether.transport.http.retryHandler.count=5'
+          '-Daether.transport.http.retryHandler.interval=10000'
