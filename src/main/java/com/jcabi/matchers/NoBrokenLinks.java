@@ -88,16 +88,24 @@ public final class NoBrokenLinks extends BaseMatcher<Response> {
         );
         this.broken.clear();
         for (final String link : links) {
-            final URI uri;
-            if (link.isEmpty() || link.charAt(0) != '/') {
-                uri = URI.create(link);
-            } else {
-                uri = this.home.resolve(link);
-            }
+            final URI uri = this.resolve(link);
             if (!uri.isAbsolute() || !NoBrokenLinks.isValid(uri)) {
                 this.broken.add(uri);
             }
         }
+    }
+
+    private URI resolve(final String link) {
+        final URI uri;
+        if (link.isEmpty()) {
+            uri = this.home;
+        } else if (link.charAt(0) == '?') {
+            // URI.resolve() removes the last path segment for query-only references.
+            uri = URI.create(this.home.toString().split("[?#]", 2)[0].concat(link));
+        } else {
+            uri = this.home.resolve(link);
+        }
+        return uri;
     }
 
     private static boolean isValid(final URI uri) {

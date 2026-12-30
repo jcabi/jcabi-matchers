@@ -20,22 +20,6 @@ import org.junit.jupiter.api.Test;
 final class NoBrokenLinksTest {
 
     @Test
-    void findsEmptyLinksInHtml() throws Exception {
-        MatcherAssert.assertThat(
-            "should finds the empty links",
-            new FakeRequest().withBody(
-                StringUtils.join(
-                    "<html xmlns='http://www.w3.org/1999/xhtml'><head>",
-                    "<link rel='stylesheet' href=''/></head></html>"
-                )
-            ).fetch(),
-            Matchers.not(
-                new NoBrokenLinks(new URI("http://www.facebook.com/"))
-            )
-        );
-    }
-
-    @Test
     void findsBrLinksInHtmlWithNamespace() throws Exception {
         MatcherAssert.assertThat(
             "should finds the broken links",
