@@ -14,6 +14,7 @@ import java.net.URI;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.regex.Pattern;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import org.hamcrest.BaseMatcher;
@@ -40,6 +41,11 @@ public final class NoBrokenLinks extends BaseMatcher<Response> {
         "//xhtml:a/@href",
         "//xhtml:link/@href"
     );
+
+    /**
+     * Query or fragment boundary, to keep the path intact for a query-only link.
+     */
+    private static final Pattern SUFFIX = Pattern.compile("[?#]");
 
     /**
      * Home page.
@@ -100,8 +106,7 @@ public final class NoBrokenLinks extends BaseMatcher<Response> {
         if (link.isEmpty()) {
             uri = this.home;
         } else if (link.charAt(0) == '?') {
-            // URI.resolve() removes the last path segment for query-only references.
-            uri = URI.create(this.home.toString().split("[?#]", 2)[0].concat(link));
+            uri = URI.create(NoBrokenLinks.SUFFIX.split(this.home.toString(), 2)[0].concat(link));
         } else {
             uri = this.home.resolve(link);
         }
